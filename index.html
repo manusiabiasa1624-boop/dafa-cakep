@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tetris</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #000;
+        }
+        canvas {
+            border: 1px solid white;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="tetris" width="240" height="400"></canvas>
+    <script>
+        const canvas = document.getElementById('tetris');
+        const context = canvas.getContext('2d');
+
+        // Define the game grid
+        context.scale(20, 20);
+
+        // Define the Tetris pieces
+        const pieces = [
+            [0, 1, 1],
+            [1, 1, 0],
+            [1, 1, 1],
+            [1, 0, 0],
+            [0, 1, 0],
+            [0, 0, 1],
+        ];
+
+        // Game logic
+        let board = Array.from({ length: 20 }, () => Array(10).fill(0));
+        let currentPiece;
+
+        function draw() {
+            context.clearRect(0, 0, canvas.width, canvas.height);
+            board.forEach((row, y) => {
+                row.forEach((value, x) => {
+                    if (value) {
+                        context.fillStyle = 'white';
+                        context.fillRect(x, y, 1, 1);
+                    }
+                });
+            });
+        }
+
+        function update() {
+            // Game update logic goes here
+            draw();
+        }
+
+        setInterval(update, 1000);
+    </script>
+</body>
+</html>
